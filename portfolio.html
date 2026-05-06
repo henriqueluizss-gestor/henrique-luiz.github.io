@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henrique de Souza Luiz — Gerente Fiscal e Contábil</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1e2e;
+    --navy2: #1a2f45;
+    --gold: #c9a84c;
+    --gold-light: #e8c87a;
+    --cream: #f5f0e8;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --white: #ffffff;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,30,46,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .hero-inner {
+    max-width: 900px; margin: 0 auto; width: 100%;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 3rem; }
+  .tag {
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin-bottom: 2.5rem;
+    line-height: 1.2;
+  }
+
+  /* SOBRE */
+  #sobre { background: var(--white); }
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .sobre-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-card {
+    background: var(--cream);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--gold);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; }
+
+  /* EXPERIÊNCIA */
+  #experiencia { background: var(--cream); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+  .timeline-dot {
+    position: absolute;
+    left: -2.4rem;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+  }
+  .timeline-period {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 0.15rem;
+  }
+  .timeline-company {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    font-style: italic;
+  }
+  .timeline-desc { font-size: 0.9rem; color: #4b5563; line-height: 1.8; }
+
+  /* HABILIDADES */
+  #habilidades { background: var(--navy); }
+  #habilidades h2 { color: var(--white); }
+  #habilidades .section-label { color: var(--gold); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .skill-card:hover { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.5); }
+  .skill-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .skill-name { font-size: 0.88rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+  .skill-type { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+  /* FORMAÇÃO */
+  #formacao { background: var(--white); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border-top: 2px solid var(--gold);
+  }
+  .edu-year { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .edu-title { font-weight: 500; font-size: 0.95rem; color: var(--navy); margin-bottom: 0.2rem; }
+  .edu-inst { font-size: 0.82rem; color: var(--muted); }
+
+  /* CONTATO */
+  #contato { background: var(--navy); text-align: center; }
+  #contato h2 { color: var(--white); }
+  #contato .section-label { justify-content: center; }
+  #contato .section-label::before { display: none; }
+  .contato-sub { color: rgba(255,255,255,0.5); margin-bottom: 2.5rem; font-size: 0.95rem; }
+  .contato-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contato-link {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contato-link:hover { color: var(--gold); border-color: rgba(201,168,76,0.5); }
+
+  /* FOOTER */
+  footer {
+    background: #080f17;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    .sobre-grid, .edu-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">HSL</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Gerente Fiscal e Contábil</div>
+    <h1>Henrique<br>de Souza <span>Luiz</span></h1>
+    <p class="hero-sub">Mais de 10 anos transformando complexidade tributária em eficiência operacional. Especialista em gestão fiscal, contábil e liderança de equipes — com visão estratégica e tecnologia como aliada.</p>
+    <div class="hero-tags">
+      <span class="tag">Planejamento Tributário</span>
+      <span class="tag">Lucro Real · Presumido · Simples</span>
+      <span class="tag">Gestão de Equipes</span>
+      <span class="tag">Excel · Power BI · Python</span>
+      <span class="tag">SPED · ECF · DCTF</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contato" class="btn-primary">Entrar em contato</a>
+      <a href="https://linkedin.com/in/henrique-souza-luiz-54838717b" target="_blank" class="btn-outline">Ver LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="section-label">Sobre mim</div>
+    <div class="sobre-grid">
+      <div class="sobre-text">
+        <h2>Técnica, liderança<br>e visão estratégica</h2>
+        <p>Profissional da área contábil e fiscal com sólida evolução de carreira, atuando desde 2015 em escritórios de contabilidade, consultoria e indústria.</p>
+        <p>Experiência consolidada na gestão de rotinas fiscais e contábeis, liderança de equipes, planejamento tributário e padronização de processos, com foco em conformidade legal e eficiência operacional.</p>
+        <p>Utilizo Python e Power BI para automatizar rotinas e gerar análises gerenciais, o que me diferencia no mercado e agrega valor estratégico às organizações onde atuo.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Anos de experiência</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Empresas de destaque</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">R$4M</div>
+          <div class="stat-label">Faturamento gerenciado/mês</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Pós</div>
+          <div class="stat-label">Planejamento Tributário</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <div class="container">
+    <div class="section-label">Trajetória</div>
+    <h2>Experiência Profissional</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Fev/2026 — Atual</div>
+        <div class="timeline-title">Gerente de Operações</div>
+        <div class="timeline-company">Escritório Contábil · Londrina, PR</div>
+        <div class="timeline-desc">Responsável pela gestão das rotinas contábeis, fiscais e de folha, garantindo prazos e conformidade legal. Coordenação de equipe, padronização de processos e melhoria contínua. Atuação consultiva com foco em planejamento tributário e eficiência operacional. Monitoramento de indicadores de SLA, qualidade e satisfação, com implantação de soluções tecnológicas para ganho de escala.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Set/2024 — Fev/2026</div>
+        <div class="timeline-title">Coordenador Fiscal</div>
+        <div class="timeline-company">EPrime — Ecossistema de Soluções Empresariais · Cambé, PR</div>
+        <div class="timeline-desc">Coordenação da apuração e recolhimento de tributos federais, estaduais e municipais. Planejamento de estratégias tributárias para redução de custos dentro da legalidade. Gestão da equipe fiscal com treinamentos e orientação sobre atualizações legislativas. Elaboração de relatórios gerenciais com análise de impactos fiscais e atuação em fiscalizações e auditorias.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Jan/2024 — Set/2024</div>
+        <div class="timeline-title">Encarregado Fiscal e Contábil</div>
+        <div class="timeline-company">Canadá Gestão Empresarial · Londrina, PR</div>
+        <div class="timeline-desc">Coordenação e organização da equipe fiscal e contábil, com foco em melhoria contínua e eficiência operacional. Supervisão de fechamentos fiscais no Lucro Real e Presumido, com realização direta de fechamentos de clientes estratégicos com faturamento de aproximadamente R$ 4 milhões por mês. Responsável pelo fechamento final de balanço e revisão de lançamentos dos analistas.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Ago/2022 — Jan/2024</div>
+        <div class="timeline-title">Coordenador Contábil e Fiscal</div>
+        <div class="timeline-company">Controllers Contabilidade Consultiva · Ibiporã, PR</div>
+        <div class="timeline-desc">Estruturação e coordenação da equipe contábil e fiscal, definindo organograma e cronograma para distribuição eficiente das tarefas. Supervisão de fechamentos, conciliações e balanços. Suporte técnico e consultivo aos demais setores, assegurando conformidade e alinhamento contábil e fiscal.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Jan/2020 — Fev/2022</div>
+        <div class="timeline-title">Analista Fiscal Contábil</div>
+        <div class="timeline-company">Biodinâmica Produtos Odontológicos · Ibiporã, PR</div>
+        <div class="timeline-desc">Análises tributárias e contábeis, fechamentos de impostos municipais, estaduais e federais do grupo de empresas. Gerenciamento do fechamento do ativo e conciliações contábeis. Suporte técnico e consultivo para as áreas de Compras, Faturamento, Controle de Qualidade e Financeiro.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Jan/2015 — Jan/2019</div>
+        <div class="timeline-title">Auxiliar Contábil e Fiscal</div>
+        <div class="timeline-company">JL Contabilidade — Assessoria Empresarial · Londrina, PR</div>
+        <div class="timeline-desc">Início da carreira com apuração de impostos para empresas no Simples Nacional e Lucro Presumido, escrituração fiscal, geração de arquivos EFD, cálculo de DIFAL e emissão de guias e parcelamentos. Atendimento e suporte ao cliente em questões fiscais e contábeis.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="container">
+    <div class="section-label">Competências</div>
+    <h2>Habilidades</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⚖️</div>
+        <div class="skill-name">Planejamento Tributário</div>
+        <div class="skill-type">Técnica</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">👥</div>
+        <div class="skill-name">Gestão de Equipes</div>
+        <div class="skill-type">Liderança</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Fechamento Fiscal e Contábil</div>
+        <div class="skill-type">Técnica</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">✅</div>
+        <div class="skill-name">Compliance Tributário</div>
+        <div class="skill-type">Técnica</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📋</div>
+        <div class="skill-name">SPED · ECF · DCTF · ECD</div>
+        <div class="skill-type">Obrigações Acessórias</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📈</div>
+        <div class="skill-name">Relatórios Gerenciais</div>
+        <div class="skill-type">Estratégica</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-type">Automação de Processos</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📉</div>
+        <div class="skill-name">Power BI</div>
+        <div class="skill-type">Análise de Dados</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📗</div>
+        <div class="skill-name">Excel Avançado</div>
+        <div class="skill-type">Ferramenta</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🏭</div>
+        <div class="skill-name">ERP Microsiga TOTVS</div>
+        <div class="skill-type">Sistema</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<section id="formacao">
+  <div class="container">
+    <div class="section-label">Educação</div>
+    <h2>Formação Acadêmica</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2025</div>
+        <div class="edu-title">Pós-graduação em Planejamento Tributário</div>
+        <div class="edu-inst">Facuvale</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2020</div>
+        <div class="edu-title">Graduação em Ciências Contábeis</div>
+        <div class="edu-inst">Unopar</div>
+      </div>
+    </div>
+
+    <br><br>
+    <div class="section-label">Cursos</div>
+    <h2>Formação Complementar</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">Abr/2024 · CEFIS</div>
+        <div class="edu-title">Retenções Tributárias na Fonte (ISS-IRRF-CSRF-INSS)</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Abr/2024 · CEFIS</div>
+        <div class="edu-title">Ficha de Conteúdo de Importação (FCI)</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Mai/2023 · CEFIS</div>
+        <div class="edu-title">PIS e COFINS</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Mar/2023 · CEFIS</div>
+        <div class="edu-title">Alterações EFD-ICMS/IPI</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Fev/2023 · CEFIS</div>
+        <div class="edu-title">Distribuições de Lucro</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Jan/2023 · CEFIS</div>
+        <div class="edu-title">DEFIS — Declaração de Informações Socioeconômicas e Fiscais</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Nov/2022 · Sesc</div>
+        <div class="edu-title">Excel Avançado</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Ago/2022 · CEFIS</div>
+        <div class="edu-title">Soft Skills Liderança 4.0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <div class="section-label">Contato</div>
+    <h2>Vamos conversar?</h2>
+    <p class="contato-sub">Estou aberto a novas oportunidades. Entre em contato pelo LinkedIn ou e-mail.</p>
+    <div class="contato-links">
+      <a href="mailto:henriqueluizss@outlook.com" class="contato-link">
+        ✉️ henriqueluizss@outlook.com
+      </a>
+      <a href="tel:+5543991152323" class="contato-link">
+        📞 (43) 99115-2323
+      </a>
+      <a href="https://linkedin.com/in/henrique-souza-luiz-54838717b" target="_blank" class="contato-link">
+        💼 LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>Henrique de Souza Luiz · Londrina, PR · 2026</footer>
+
+<script>
+  const items = document.querySelectorAll('.timeline-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  items.forEach(i => observer.observe(i));
+</script>
+</body>
+</html>
